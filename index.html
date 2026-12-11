@@ -482,9 +482,16 @@ body.off .champ{margin-top:20px}
 .gm-ctl{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}.gm-ctl select{font:inherit;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .gm-meter{margin:10px 0;font-size:13px}.gm-meter b{font-family:var(--f-display);font-size:22px}.gm-bar{height:10px;background:var(--line-2);border-radius:5px;overflow:hidden;margin-top:4px}.gm-bar i{display:block;height:100%;width:0;background:#2fa57a;transition:width .2s}.gm-bar i.over{background:var(--hot)}
 .gm-list{max-height:420px;overflow:auto;border-top:1px solid var(--line-2)}
-.gmr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-2);padding:7px 4px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
-.gmr:hover{background:var(--line-2)}.gmr small{color:var(--muted);font-size:12px}.gmr .pr{font-family:var(--f-data);font-size:12.5px}.gmr .btn2{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
-.gmr.on{background:var(--good-bg)}.gmr.on .btn2{background:#2fa57a;color:#fff;border-color:#2fa57a}.gmr:disabled{opacity:.4;cursor:not-allowed}
+.gmr{border-bottom:1px solid var(--line-2)}
+.gmh{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 4px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;min-height:44px}
+.gmh:hover{background:var(--line-2)}.gmr.open{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.gmo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 6px 10px;font-size:13.5px}.gmo input{width:64px;font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.gmo select{font:inherit;font-size:15px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}.gmo small{flex-basis:100%;color:var(--muted);font-size:12px}
+.btn3{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}.btn3.go{background:#2fa57a;border-color:#2fa57a;color:#fff}
+.gmmsg{flex-basis:100%;margin:2px 0 0;font-weight:600}.gmmsg.ok{color:var(--good)}.gmmsg.mid{color:#b77900}.gmmsg.no{color:var(--hot)}
+.gm-f{display:flex;flex-direction:column;gap:6px;margin-top:10px}.gm-f .chips{flex-wrap:wrap}
+.gmr small{color:var(--muted);font-size:12px}.gmr .pr{font-family:var(--f-data);font-size:12.5px}.gmr .btn2{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
+.gmr.on{background:var(--good-bg)}.gmr.on .btn2{background:#2fa57a;color:#fff;border-color:#2fa57a}
 .gm-r{border-radius:14px;padding:16px;background:linear-gradient(160deg,#0b1a2e,#12284B);color:#fff;align-self:start;position:sticky;top:64px}
 .gm-r .st{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)}.gm-r .st small{color:#9fb3cc}.gmn,#gmnote{font-size:13px;color:#c9d1ce}
 .gm-grade{display:flex;gap:24px;margin-top:12px}.gm-grade b{font-family:var(--f-display);font-size:44px;line-height:1;color:#f3d77a}
@@ -2045,7 +2052,11 @@ function offHub(){
     <div class="chips" id="fafilt"><button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="sp">Starters</button><button class="chip" aria-pressed="false" data-f="rp">Relievers</button><span id="facount" class="mapcap" style="margin-left:auto"></span></div>
     <div class="panel" style="padding:0"><div class="tbl"><table class="fat"><thead><tr><th>Pitcher</th><th>Age</th><th>2026 team</th><th>Role</th><th data-s="ip">IP ↕</th><th data-s="era">ERA ↕</th><th data-s="k9">K/9 ↕</th><th>WHIP</th><th data-s="ask">Asking ↕</th></tr></thead><tbody id="fabody"></tbody></table></div></div></section>
   <section id="gm"><div class="sechead"><h3>Be the GM</h3><p>Pick a team, then spend your budget on the free agents above to build your 2027 staff. Tap a pitcher to sign him, tap again to let him go. Saved on this device.</p></div>
-    <div class="gm"><div class="gm-l"><div class="gm-ctl"><label>Team <select id="gmteam"></select></label><label>Budget <select id="gmbud"><option value="40">$40M</option><option value="75">$75M</option><option value="120">$120M</option></select></label></div>
+    <div class="gm"><div class="gm-l"><div class="gm-ctl"><label>Team <select id="gmteam"></select></label><label>Budget <select id="gmbud"><option value="40">$40M</option><option value="75">$75M</option><option value="120">$120M</option></select></label>
+      <label>Sort <select id="gmsort"><option value="value">Best value</option><option value="runs">Most runs saved</option><option value="cheap">Price: low to high</option><option value="pricey">Price: high to low</option><option value="era">ERA</option><option value="young">Youngest</option></select></label></div>
+      <div class="gm-f"><span class="chips" data-gf="role"><button class="chip" data-v="all">All</button><button class="chip" data-v="sp">Starters</button><button class="chip" data-v="rp">Relievers</button></span>
+        <span class="chips" data-gf="hand"><button class="chip" data-v="all">Both hands</button><button class="chip" data-v="L">Lefties</button><button class="chip" data-v="R">Righties</button></span>
+        <span class="chips" data-gf="price"><button class="chip" data-v="all">Any price</button><button class="chip" data-v="lo">Under $5M</button><button class="chip" data-v="mid">$5–15M</button><button class="chip" data-v="hi">$15M+</button></span></div>
       <div class="gm-meter"><div><b id="gmspent">$0M</b> of <span id="gmbudt"></span></div><div class="gm-bar"><i id="gmbar"></i></div></div><div class="gm-list" id="gmlist"></div></div>
     <div class="gm-r"><div class="eyebrow" style="color:#c9b67a">Your 2027 additions</div><div id="gmstaff"></div><div class="gm-grade"><div><div class="eyebrow" style="color:#c9b67a">Runs saved</div><b id="gmruns">0</b></div><div><div class="eyebrow" style="color:#c9b67a">Grade</div><b id="gmgrade">–</b></div></div>
       <p id="gmnote"></p><button class="cta" id="gmshare">↗ Share my off-season</button></div></div></section>
@@ -2097,8 +2108,10 @@ const num = x => parseFloat(x) || 0;
 (OFF ? OFF.board : []).forEach(p => { p.ipn = num(p.ip); p.eran = num(p.era); p.k9n = num(p.k9); p.sp = (p.gs || 0) >= Math.max(5, (p.g || 0) * .5);
   const runs = (LG_ERA_JS - p.eran) * p.ipn / 9 + (p.k9n - 8.5) * p.ipn / 90, agef = p.age >= 36 ? .6 : p.age >= 34 ? .75 : p.age >= 32 ? .9 : 1;
   p.runs = Math.round(runs * agef * 10) / 10; p.ask = Math.max(1, Math.round((2 + Math.max(0, runs) * 1.1 + p.ipn * (p.sp ? .06 : .03)) * agef)); });
-let faF = 'all', faS = 'era', gm = {team: 'Milwaukee Brewers', bud: 75, picks: []};
+let faF = 'all', faS = 'era', gm = {team: 'Milwaukee Brewers', bud: 75, picks: [], sort: 'value', f: {role: 'all', hand: 'all', price: 'all'}}, gmOpen = null, gmMsg = {};
 try{ Object.assign(gm, JSON.parse(localStorage.getItem('og-gm') || '{}')); }catch(e){}
+gm.picks = (gm.picks || []).map(x => typeof x === 'number' ? {id: x, pay: (OFF.board.find(p => p.id === x) || {}).ask || 1, yrs: 1} : x);   // older saves kept just ids
+gm.f = Object.assign({role: 'all', hand: 'all', price: 'all'}, gm.f || {});
 const saveGM = () => { try{ localStorage.setItem('og-gm', JSON.stringify(gm)); }catch(e){} };
 function drawBoard(){
   const rows = OFF.board.filter(p => faF === 'all' || (faF === 'sp') === p.sp).sort((a, b) => faS === 'era' ? a.eran - b.eran : faS === 'ip' ? b.ipn - a.ipn : faS === 'k9' ? b.k9n - a.k9n : b.ask - a.ask);
@@ -2106,31 +2119,59 @@ function drawBoard(){
   document.getElementById('facount').textContent = rows.length + ' pitchers';
 }
 const MLB30 = ['Arizona Diamondbacks','Athletics','Atlanta Braves','Baltimore Orioles','Boston Red Sox','Chicago Cubs','Chicago White Sox','Cincinnati Reds','Cleveland Guardians','Colorado Rockies','Detroit Tigers','Houston Astros','Kansas City Royals','Los Angeles Angels','Los Angeles Dodgers','Miami Marlins','Milwaukee Brewers','Minnesota Twins','New York Mets','New York Yankees','Philadelphia Phillies','Pittsburgh Pirates','San Diego Padres','San Francisco Giants','Seattle Mariners','St. Louis Cardinals','Tampa Bay Rays','Texas Rangers','Toronto Blue Jays','Washington Nationals'];
+// contract talks: offers at or over his asking price sign; close offers get a counter; low ones are turned down.
+// Older pitchers value years: each extra year counts as 4% more money for anyone 32 or older.
+function offerReply(p, pay, yrs){
+  const eff = pay * (1 + (p.age >= 32 ? .04 * (yrs - 1) : 0)) / p.ask;
+  if(eff >= 1) return {ok: true, msg: `${lastNm(p.name)} signs: $${pay}M a year for ${yrs} year${yrs === 1 ? '' : 's'}.`};
+  if(eff >= .85) { const c = Math.ceil((pay + p.ask) / 2); return {counter: c, msg: `${lastNm(p.name)}'s agent counters at $${c}M a year.`}; }
+  return {no: true, msg: eff < .6 ? `${lastNm(p.name)}'s agent hung up. That offer is way under $${p.ask}M.` : `${lastNm(p.name)} turns it down. He wants closer to $${p.ask}M a year.`};
+}
 function drawGM(){
-  const picked = OFF.board.filter(p => gm.picks.includes(p.id)), spent = picked.reduce((a, p) => a + p.ask, 0), left = gm.bud - spent;
-  document.getElementById('gmspent').textContent = '$' + spent + 'M'; document.getElementById('gmbudt').textContent = '$' + gm.bud + 'M';
+  const sig = id => gm.picks.find(x => x.id === id), picked = gm.picks.map(x => ({...OFF.board.find(p => p.id === x.id), deal: x})).filter(p => p.id);
+  const spent = picked.reduce((a, p) => a + p.deal.pay, 0), left = gm.bud - spent;
+  document.getElementById('gmspent').textContent = '$' + spent + 'M'; document.getElementById('gmbudt').textContent = '$' + gm.bud + 'M a year';
   const bar = document.getElementById('gmbar'); bar.style.width = Math.min(100, 100 * spent / gm.bud) + '%'; bar.classList.toggle('over', spent > gm.bud);
-  document.getElementById('gmlist').innerHTML = [...OFF.board].sort((a, b) => b.runs - a.runs).map(p => { const on = gm.picks.includes(p.id), no = !on && p.ask > left;
-    return `<button class="gmr${on ? ' on' : ''}" data-gm="${p.id}" ${no ? 'disabled' : ''}><span>${esc(p.name)} <small>${p.sp ? 'SP' : 'RP'} · ${p.age} · ${p.era} ERA, ${p.ip} IP</small></span><span class="pr">$${p.ask}M</span><span class="btn2">${on ? 'Signed' : 'Sign'}</span></button>`; }).join('');
+  document.querySelectorAll('[data-gf]').forEach(g => g.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === gm.f[g.dataset.gf])));
+  document.getElementById('gmsort').value = gm.sort;
+  const inPrice = a => gm.f.price === 'all' || (gm.f.price === 'lo' ? a < 5 : gm.f.price === 'mid' ? a >= 5 && a <= 15 : a > 15);
+  const SORT = {value: (a, b) => b.runs / b.ask - a.runs / a.ask, runs: (a, b) => b.runs - a.runs, cheap: (a, b) => a.ask - b.ask, pricey: (a, b) => b.ask - a.ask, era: (a, b) => a.eran - b.eran, young: (a, b) => (a.age || 99) - (b.age || 99)};
+  const rows = OFF.board.filter(p => (gm.f.role === 'all' || (gm.f.role === 'sp') === p.sp) && (gm.f.hand === 'all' || p.throws === gm.f.hand) && inPrice(p.ask)).sort(SORT[gm.sort] || SORT.value);
+  document.getElementById('gmlist').innerHTML = (rows.length ? '' : '<p class="mapcap" style="text-align:left;padding:10px 4px">No free agents match those filters.</p>') + rows.map(p => { const d = sig(p.id), open = gmOpen === p.id, m = gmMsg[p.id];
+    return `<div class="gmr${d ? ' on' : ''}${open ? ' open' : ''}"><button class="gmh" data-gmo="${p.id}"><span>${esc(p.name)} <small>${p.sp ? 'SP' : 'RP'} · ${p.throws || ''}HP · ${p.age} · ${p.era} ERA, ${p.ip} IP</small></span><span class="pr">${d ? `$${d.pay}M × ${d.yrs}` : `asks $${p.ask}M`}</span><span class="btn2">${d ? 'Signed' : open ? 'Close' : 'Offer'}</span></button>
+      ${open ? `<div class="gmo">${d ? `<span>Signed for $${d.pay}M a year, ${d.yrs} year${d.yrs === 1 ? '' : 's'}.</span><button class="btn3" data-gmrel="${p.id}">Release him</button>`
+        : `<label>$<input type="number" min="1" max="60" step="1" value="${m && m.counter || p.ask}" id="gmpay${p.id}" inputmode="numeric">M a year</label>
+          <label><select id="gmyrs${p.id}">${[1, 2, 3, 4, 5].map(y => `<option value="${y}">${y} year${y === 1 ? '' : 's'}</option>`).join('')}</select></label>
+          <button class="btn3 go" data-gmoffer="${p.id}">Make offer</button>${m && m.counter ? `<button class="btn3" data-gmtake="${p.id}" data-pay="${m.counter}">Take $${m.counter}M</button>` : ''}
+          <small>Asking $${p.ask}M a year. Players 32 and older will take a little less a year for more years. Uses $${p.ask}M of your $${left}M left at his price.</small>`}
+        ${m ? `<p class="gmmsg ${m.ok ? 'ok' : m.counter ? 'mid' : 'no'}">${esc(m.msg)}</p>` : ''}</div>` : ''}</div>`; }).join('');
   const runs = Math.round(picked.reduce((a, p) => a + p.runs, 0) * 10) / 10, per = spent ? runs / spent : 0;
-  document.getElementById('gmstaff').innerHTML = picked.length ? picked.map(p => `<div class="st"><span>${esc(p.name)} <small>${p.sp ? 'SP' : 'RP'}</small></span><span>$${p.ask}M</span></div>`).join('') : '<p class="gmn">Nobody yet. Tap pitchers to sign them.</p>';
+  document.getElementById('gmstaff').innerHTML = picked.length ? picked.map(p => `<div class="st"><span>${esc(p.name)} <small>${p.sp ? 'SP' : 'RP'}</small></span><span>$${p.deal.pay}M × ${p.deal.yrs}</span></div>`).join('') : '<p class="gmn">Nobody yet. Tap a pitcher to make an offer.</p>';
   document.getElementById('gmruns').textContent = (runs > 0 ? '+' : '') + runs;
   document.getElementById('gmgrade').textContent = !picked.length ? '–' : runs >= 40 && per >= .6 ? 'A' : runs >= 28 ? 'B' : runs >= 15 ? 'C' : runs >= 5 ? 'D' : 'F';
-  const sps = picked.filter(p => p.sp).length, rps = picked.length - sps;
-  document.getElementById('gmnote').textContent = picked.length ? `The ${shortT(gm.team)} add ${sps} starter${sps === 1 ? '' : 's'} and ${rps} reliever${rps === 1 ? '' : 's'}: about ${Math.abs(runs)} runs ${runs >= 0 ? 'better' : 'worse'} than average arms over a season, for $${spent}M${left >= 0 ? ` ($${left}M left)` : ' (over budget!)'}.` : '';
+  const sps = picked.filter(p => p.sp).length, rps = picked.length - sps, tot = picked.reduce((a, p) => a + p.deal.pay * p.deal.yrs, 0);
+  document.getElementById('gmnote').textContent = picked.length ? `The ${shortT(gm.team)} add ${sps} starter${sps === 1 ? '' : 's'} and ${rps} reliever${rps === 1 ? '' : 's'}: about ${Math.abs(runs)} runs ${runs >= 0 ? 'better' : 'worse'} than average arms over a season, for $${spent}M a year ($${tot}M total)${left >= 0 ? `, $${left}M left` : ', over budget!'}.` : '';
 }
 function faInit(){
   if(!document.getElementById('fabody')) return;
   drawBoard();
   const sel = document.getElementById('gmteam'); sel.innerHTML = MLB30.map(t => `<option ${t === gm.team ? 'selected' : ''}>${t}</option>`).join(''); document.getElementById('gmbud').value = gm.bud;
   sel.onchange = () => { gm.team = sel.value; saveGM(); drawGM(); }; document.getElementById('gmbud').onchange = e => { gm.bud = +e.target.value; saveGM(); drawGM(); };
+  document.getElementById('gmsort').onchange = e => { gm.sort = e.target.value; saveGM(); drawGM(); };
   drawGM();
 }
 document.addEventListener('click', async e => {
   const f = e.target.closest('[data-f]'); if(f && f.closest('#fafilt')){ faF = f.dataset.f; document.querySelectorAll('#fafilt .chip').forEach(c => c.setAttribute('aria-pressed', c === f)); drawBoard(); }
   const s = e.target.closest('.fat th[data-s]'); if(s){ faS = s.dataset.s; drawBoard(); }
-  const g = e.target.closest('[data-gm]'); if(g){ const id = +g.dataset.gm; gm.picks = gm.picks.includes(id) ? gm.picks.filter(x => x !== id) : [...gm.picks, id]; saveGM(); drawGM(); }
-  if(e.target.closest('#gmshare')){ const picked = OFF.board.filter(p => gm.picks.includes(p.id)); if(!picked.length){ toast('Sign someone first'); return; }
+  const gf = e.target.closest('[data-gf] .chip'); if(gf){ gm.f[gf.parentElement.dataset.gf] = gf.dataset.v; saveGM(); drawGM(); }
+  const go = e.target.closest('[data-gmo]'); if(go){ const id = +go.dataset.gmo; gmOpen = gmOpen === id ? null : id; drawGM(); }
+  const of = e.target.closest('[data-gmoffer]'), tk = e.target.closest('[data-gmtake]');
+  if(of || tk){ const id = +(of || tk).dataset[of ? 'gmoffer' : 'gmtake'], p = OFF.board.find(x => x.id === id);
+    const pay = tk ? +tk.dataset.pay : Math.max(1, Math.round(+document.getElementById('gmpay' + id).value || 0)), yrs = +(document.getElementById('gmyrs' + id)?.value || 1);
+    const r = tk ? {ok: true, msg: `${lastNm(p.name)} signs: $${pay}M a year for ${yrs} year${yrs === 1 ? '' : 's'}.`} : offerReply(p, pay, yrs);
+    gmMsg[id] = r; if(r.ok){ gm.picks = [...gm.picks.filter(x => x.id !== id), {id, pay, yrs}]; saveGM(); } drawGM(); }
+  const rl = e.target.closest('[data-gmrel]'); if(rl){ const id = +rl.dataset.gmrel; gm.picks = gm.picks.filter(x => x.id !== id); gmMsg[id] = {msg: 'Released. He is back on the market.'}; saveGM(); drawGM(); }
+  if(e.target.closest('#gmshare')){ const picked = OFF.board.filter(p => gm.picks.some(x => x.id === p.id)); if(!picked.length){ toast('Sign someone first'); return; }
     const text = `My ${shortT(gm.team)} off-season: ${picked.map(p => p.name).join(', ')}. ${document.getElementById('gmruns').textContent} runs saved, grade ${document.getElementById('gmgrade').textContent}.`;
     try{ if(navigator.share){ await navigator.share({title: 'Be the GM', text, url: PUBLIC_URL + '#gm'}); return; } }catch(err){ if(err && err.name === 'AbortError') return; }
     try{ await navigator.clipboard.writeText(text + ' ' + PUBLIC_URL + '#gm'); toast('Copied your off-season'); }catch(err){ toast(text); } }
